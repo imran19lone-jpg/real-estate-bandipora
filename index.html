@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Real Estate Bandipora</title>
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:#f4f1ea;color:#1c241c}
+header{background:#143d2e;color:#fff;padding:28px 16px}
+h1{margin:0;font-size:28px}
+header p{color:#d7e6df}
+.wrap{max-width:900px;margin:auto;padding:16px}
+input,select,button,textarea{font:inherit}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+input,select,textarea{border:1px solid #e4ddd2;border-radius:12px;padding:12px;background:#fff}
+input{flex:1;min-width:180px}
+.grid{display:grid;gap:14px}
+.card{background:#fff;border:1px solid #e4ddd2;border-radius:16px;overflow:hidden}
+.card img{width:100%;height:180px;object-fit:cover;display:block}
+.card div{padding:12px}
+.price{float:right;background:#1f5c45;color:#fff;border-radius:20px;padding:4px 10px;font-size:14px}
+button,a.btn{background:#1f5c45;color:#fff;border:0;border-radius:12px;padding:12px 16px;text-decoration:none;display:inline-block}
+.tag{background:#e8f0eb;border-radius:20px;padding:4px 8px;font-size:12px}
+footer{padding:24px 16px;color:#5c675c;text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Real Estate Bandipora</h1>
+    <p>Lands and plots for sale in Bandipora, Jammu and Kashmir.</p>
+  </div>
+</header>
+<main class="wrap">
+  <div class="bar">
+    <input id="q" placeholder="Search village or type" oninput="draw()">
+    <select id="sort" onchange="draw()">
+      <option value="f">Featured</option>
+      <option value="l">Price low to high</option>
+      <option value="h">Price high to low</option>
+    </select>
+  </div>
+  <div id="list" class="grid"></div>
+  <h2>Enquire</h2>
+  <p>Phone / WhatsApp: <a href="tel:+919876543210">+91 98765 43210</a></p>
+  <p>Office: Main Market, Bandipora, Jammu and Kashmir 193502</p>
+  <p><a class="btn" href="https://wa.me/919876543210?text=Hello%2C%20I%20want%20land%20in%20Bandipora">WhatsApp</a></p>
+</main>
+<footer>Sample listings. Replace the phone number with your real number.</footer>
+<script>
+const lands=[
+{t:"Scenic plot near Sonawari",l:"Sonawari",p:"₹45 Lakh",n:45,s:"8 Kanal",y:"Residential",img:"https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=70"},
+{t:"Fertile land in Hajin",l:"Hajin",p:"₹28 Lakh",n:28,s:"12 Kanal",y:"Agricultural",img:"https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=800&q=70"},
+{t:"Plot near Wular Lake",l:"Wular Lake",p:"₹85 Lakh",n:85,s:"6 Kanal",y:"Residential",img:"https://images.unsplash.com/photo-1439066615861-d1af74d74000?auto=format&fit=crop&w=800&q=70"},
+{t:"Town plot near market",l:"Bandipora town",p:"₹18 Lakh",n:18,s:"3.5 Kanal",y:"Residential",img:"https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=800&q=70"},
+{t:"Orchard land, Gurez Road",l:"Gurez Road",p:"₹1.20 Cr",n:120,s:"25 Kanal",y:"Orchard",img:"https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=800&q=70"},
+{t:"Small home plot, Sumbal",l:"Sumbal",p:"₹12 Lakh",n:12,s:"2 Kanal",y:"Residential",img:"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=70"},
+{t:"Corner commercial plot",l:"Main market",p:"₹65 Lakh",n:65,s:"4 Kanal",y:"Commercial",img:"https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=70"},
+{t:"Hillside land",l:"Upper Bandipora",p:"₹55 Lakh",n:55,s:"10 Kanal",y:"Residential",img:"https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=800&q=70"}
+];
+function draw(){
+  const q=document.getElementById("q").value.toLowerCase();
+  const sort=document.getElementById("sort").value;
+  let rows=lands.filter(x=>(x.t+x.l+x.y).toLowerCase().includes(q));
+  rows.sort((a,b)=>sort==="l"?a.n-b.n:sort==="h"?b.n-a.n:0);
+  document.getElementById("list").innerHTML=rows.map(x=>`
+    <article class="card">
+      <img src="${x.img}" alt="">
+      <div>
+        <span class="price">${x.p}</span>
+        <h3>${x.t}</h3>
+        <p>${x.l}</p>
+        <p><span class="tag">\( {x.s}</span> <span class="tag"> \){x.y}</span></p>
+        <a class="btn" href="https://wa.me/919876543210?text=I%20want%20${encodeURIComponent(x.t)}">Ask on WhatsApp</a>
+      </div>
+    </article>`).join("")||"<p>No matching land.</p>";
+}
+draw();
+</script>
+</body>
+</html>
